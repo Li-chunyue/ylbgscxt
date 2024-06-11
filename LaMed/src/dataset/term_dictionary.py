@@ -1,4 +1,4 @@
-{
+term_dict = {
     "liver": [
         "Primary organ responsible for detoxifying the blood by removing harmful substances.",
         "Produces bile, a fluid that aids in the digestion and absorption of fats.",
@@ -30,7 +30,7 @@
         "Essential for metabolic processes and nutrient storage.",
         "Regenerates and repairs damaged tissue.",
         "Common site for conditions such as hepatitis and cirrhosis.",
-        "Liver: Vital organ involved in digestion, metabolism, and detoxification.",
+        "Vital organ involved in digestion, metabolism, and detoxification.",
         "Critical for producing important proteins and storing energy.",
         "Can be affected by conditions such as liver cirrhosis and hepatitis.",
         "Subject to diagnostic tests like liver function tests and imaging studies.",
@@ -377,7 +377,7 @@
         "Hypothalamus-regulated gland influencing hormone levels in the body.",
         "Glandular organ involved in the control of growth, metabolism, and reproduction.",
         "Neuroendocrine gland essential for maintaining homeostasis.",
-        "Anatomical structure producing and releasing hormones into the bloodstream."        
+        "Anatomical structure producing and releasing hormones into the bloodstream."
     ],
     "spinal cord": [
         "Long, tubular structure extending from the base of the brain down the vertebral column.",
