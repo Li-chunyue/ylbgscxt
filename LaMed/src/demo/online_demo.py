@@ -16,7 +16,9 @@ from LaMed.src.model.language_model import *
 
 def parse_args(args):
     parser = argparse.ArgumentParser(description="M3D-LaMed chat")
-    parser.add_argument('--model_name_or_path', type=str, default="./LaMed/output/LaMed-Phi3-4B-finetune-0000/hf/", choices=[])
+    # ./LaMed/output/LaMed-Phi3-4B-finetune-0000/hf/
+    parser.add_argument('--model_name_or_path', type=str, default="GoodBaiBai88/M3D-LaMed-Phi-3-4B")
+    # , choices=[]
     parser.add_argument("--vis_save_path", default="./vis_output", type=str)
     parser.add_argument(
         "--precision",
@@ -119,34 +121,36 @@ model = AutoModelForCausalLM.from_pretrained(
     trust_remote_code=True,
     **kwargs
 )
-model = model.to(device=device)
+# model = model.to(device=device)
 
 model.eval()
 
 # Gradio
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(BASE_DIR, "../../"))
 examples = [
     [
-        "/mnt/hpfs/baaidcai/baifan/M3D/Data/data/examples/example_00.npy",
+        r".\Data\data\examples\example_00.npy",
         "Please generate a medical report based on this image.",
     ],
     [
-        "/mnt/hpfs/baaidcai/baifan/M3D/Data/data/examples/example_01.npy",
+        r".\Data\data\examples\example_01.npy",
         "What is the abnormality type in this image?",
     ],
     [
-        "/mnt/hpfs/baaidcai/baifan/M3D/Data/data/examples/example_02.npy",
+        r".\Data\data\examples\example_02.npy",
         "What is the plane of the CT image? Choices: A. Axial B. Sagittal C. Coronal D. Oblique",
     ],
     [
-        "/mnt/hpfs/baaidcai/baifan/M3D/Data/data/examples/example_03.npy",
+        r".\Data\data\examples\example_03.npy",
         "Where is liver in this image? Please output the box.",
     ],
     [
-        "/mnt/hpfs/baaidcai/baifan/M3D/Data/data/examples/example_04.npy",
+        r".\Data\data\examples\example_04.npy",
         "Can you segment the lung in this image? Please output the mask.",
     ],
     [
-        "/mnt/hpfs/baaidcai/baifan/M3D/Data/data/examples/example_05.npy",
+        r".\Data\data\examples\example_05.npy",
         "Can you find the organs related to the balance of water and salt? Please output the box.",
     ],
 ]
